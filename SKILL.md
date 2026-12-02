@@ -19,20 +19,47 @@ Trigger: the user names a city or region and wants a tourism promo film. Run the
 - SCALE-SKIPPING RULE （隔景别）, a principle to apply with judgement, not a straitjacket (the user, 2026-12-02, pointing at the standard editing rule and noting his own wording "不一定准" — the meaning is what matters): on the scale ladder 大远景 → 远景 → 全景 → 中景 → 近景 → 特写 → 大特写， adjacent shots should normally SKIP at least one step (全景→近景， 中景→特写， 近景→全景…). Do NOT cut between neighbouring scales （中景→近景， 近景→特写） as a default — it reads as a jumpy non-cut, "切了但没完全切". If neighbouring scales are genuinely needed for the same subject's continuity, change the camera angle by 30°+ and make the framing unmistakably different. The opposite extreme （特写↔大远景 direct) is a deliberate punctuation only — an impact cut, never an accident. The audit checks the scale step of every adjacent pair.
 - HARD RULE (the expensive lesson): adjacent shots must differ in SUBJECT, ANGLE and SHOT SCALE. Cutting one source clip into several portions does NOT make several shots. The same person may hold at most one hero shot per section; a section may not circle one face/scene (the user caught: three Kashgar cuts all the same old man, three dance cuts all the same dancer/framing, four caravan cuts all the same aerial side view, the Sayram finale cut from one photo pan). Build variety into the shot list itself: wide → hands/detail close-up → different person → opposite angle.
 
-## 3. Generate the shots
+## 3. Transitions — the seam craft
+
+Researched from professional destination films (Watchtower of Turkey, Rob Whitworth's Flow Motion, MOVE) and adapted to our materials. Two constraints govern everything here: transitions complete within ~10 frames either side of the cut and NEVER move the breath-pause cut point; and with sound effects banned, the only audio transition tool is the music (technique 6).
+
+First tier — use as the default seam toolkit:
+1. **Graphic match cut**: a shape in shot A is caught by a same-shaped object at the same screen position/size in shot B (round sun → round drum → round naan; arch → arch; spire → peak). Align during shot selection and zoompan start/end framing; if the shared shape differs >20% in size or position, skip it — a missed match jars worse than a hard cut.
+2. **Colour match cut** (Watchtower's signature): unrelated places joined by a shared dominant colour (blue lake → blue door, red skirt → red chilies, gold field → gold dune). Plan dominant colours for adjacent shots at storyboard stage; at assembly, only micro-adjust (±0.03 colorbalance) across a seam — never drag a whole segment's grade or skin tones for a match.
+3. **Foreground-pass / object wipe**: a person, pillar, tree or caravan crosses tight to camera and fills the frame at the cut; or the camera pushes into a dark doorway and cuts inside the darkness. Generated clips are the main vehicle (prompt the pass/occlusion at the tail); photos can only do the push-to-dark variant (fade last ~4 frames down, next shot fades up). The occluder must FULLY cover the frame at the cut frame.
+4. **Speed-ramp into/out of the cut**: the move quietly accelerates over the last 6–10 frames and the next shot enters fast then settles — the cut is swallowed by speed. For photos this is free: use end-accelerating / start-decelerating easing on the zoompan curves. For generated clips, prompt the acceleration; a real setpts ramp must conserve total frame count and must NEVER be applied to clips with human action (ghosting). Keep ramps ≤1.5×.
+5. **Flow-motion chain**: 2–3 shots from different places strung into one illusory continuous flight — same direction, same speed, same centre point, end speed of one = start speed of the next. For the opening and location changes; 1–2 chains per film. Centre drift >2% of frame width breaks it; never put a static human close-up inside a chain.
+6. **Music-phrase lead/lag** (our J/L cut): the music's phrase change leads the picture cut by 4–8 frames at a climax entrance (lead), or the old phrase's tail rings over the new picture at a lyrical exit (lag) — implemented at the music splice points (section 6), narration canvas untouched. Lead beyond ~0.3s reads as a sync error; splices still avoid landing on narration syllables.
+
+Second tier — 1–2 per film, as punctuation:
+7. **Whip-pan transition**: cut hidden at peak directional blur, same direction both sides; generated clips prompted with the whip tail/head. Photo version does not exist; an ffmpeg blur patch is a last resort. More than 2 per film reads as a template effect — the cheapness the user hates.
+8. **Light-flash transition**: bloom the frame's real highlight (sun, water glint) to near-white over 6–8 frames, cut at peak white. Only at sun/water seams and climax/title entrances; longer or on dull seams = wedding-video cheap.
+9. **Crash-zoom punch-in**: exponential push from a wide to a detail (bell, hands) inside ~10 frames, landing on a narration keyword's stressed word; 2–3 per film. Needs source ≥2× output resolution; land on objects/hands/architecture, not faces. It naturally satisfies scale-skipping.
+10. **Seamless zoom-through**: ONE landmark per film gets a cross-cut continuous zoom (regional wide → building detail) with matched anchor coordinates and continuous magnification across the cut. Needs the landmark's photo pair collected at research stage, shot from compatible directions; if the anchors won't align, downgrade to a crash zoom.
+11. **Timelapse/hyperlapse insert**: racing cloud sea, crowd flow, light sweeping a facade — one per film at a spectacle position, generated only, and only for sky/water/crowds (AI timelapse melts architecture; frame-check towers/roofs/signage for deformation). A single photo can NOT fake a timelapse.
+12. **Top-down rotation match**: two overhead shots rotating at the same slow angular velocity (≤3°/s, same direction) cut without breaking the rotation. At most once; a >20% speed mismatch or opposite directions is a nausea accident.
+
+Third tier — rare flourishes, strict conditions:
+13. **Reverse flourish**: smoke/cloud/water gathers in reverse for ~12–15 frames then bursts forward at the cut. Natural elements only — anything with people, animals or gravity logic (waterfalls, pouring tea) reads wrong instantly. At most once.
+14. **Dolly zoom (vertigo)**: generated clips only ("dolly zoom, subject same size, background stretches"), verified frame-by-frame that the background truly warps — AI returns a plain zoom most of the time, and a plain zoom must never be passed off as one. Backs of people or landmarks only, never faces. At most once.
+
+Structural models: Watchtower's SEAM DISCIPLINE (every section join is some kind of match — apply it to our ~10 section seams, not to every cut); Flow Motion's PATH OVER CUTS (the opening and location changes should feel like travelling toward the next place, not cold opens); MOVE's POSITION MATCH (a pilgrim/traveller walks into frame at the same composition in two places, cut mid-stride — once per film, in the human section).
+Excluded after research: glitch/pixel/rotating-template transitions and long dissolves (>12 frames) — template cheapness that fights the premium grade; sound-effect bridges (whooshes, ambient J/L) — banned with all sound effects, technique 6 is the replacement; bullet-time/multi-angle same-moment cuts — impossible with our materials.
+
+## 4. Generate the shots
 
 - Landscape shots of named places: image-to-video from the verified real photos. Generic scenery may be generated, but must stay fact-true and match the real look.
 - Opening shots are the exception the user granted on Wutai (v5): a real-photo opening can look flat and cheap next to the rest. For the OPENING (and other pure-scenery establishing shots that name no specific landmark), an AI-DESIGNED epic still is allowed and often better — god rays, cloud sea, layered ridges, a generic temple town in the valley, generated via the user's API pool (gpt-image-2) and animated image-to-video, in the same premium look as his covers. Landmark hero shots later in the film stay photo-anchored regardless. If a designed landscape happens to include a small generic pagoda/temple as scenery, disclose that in the delivery note.
 - Human shots: text-to-video, prefer medium/wide, side, back and hands framings for reliability; faces/hands get frame-checked at several timestamps (consistency, finger count, no melting). No readable text, signage, price tags or logos anywhere in frame — garbled text means regenerate or reframe.
 - One generation channel per project consistency; keep every source clip and build script in the goal's hidden_files/work/.
 
-## 4. Voice — natural only, never processed
+## 5. Voice — natural only, never processed
 
 - English: Microsoft Edge TTS via ~/workspace/tools/zh-tts/edge_ws.py, voice en-GB-RyanNeural (British documentary warm male, chosen by audition over Christopher/Eric/Brian). Chinese narration: Edge TTS zh-CN voices only (never the video generator's built-in Chinese voice, never Muse built-in TTS for Chinese video narration).
 - ZERO processing: no pitch-shift, no reverb, no EQ thickening, no compression chains — the v3 pitch×0.90 + reverb chain produced a trembling "weird voice" and was rejected. Only rate may move (0% to −5%) to fit time slots. (`--rate` with a negative value must be written `--rate=-3%`.)
 - Record line by line; verify each line's duration and volume after recording.
 
-## 5. Music — Suno or Gemini, the user chooses; never Muse's own music tools
+## 6. Music — Suno or Gemini, the user chooses; never Muse's own music tools
 
 - Do NOT compose the score with Muse's built-in music generation. The score must come from Suno or from Gemini (Lyria) — ask the user which one to use for this film and follow their choice; do not silently default. (the user set this rule on 2026-12-02: "能用suno就用suno，能用Gemini就用Gemini，让用户去做选择。")
 - Suno (when chosen): generate the instrumental track on the user's account with a cinematic travel-documentary prompt (local ethnic colour, gentle opening → rising middle → peak → resolve, no vocals). If the download works, use it. Suno's free download quota was exhausted (0 since 2026-11-27) and downloads hit a paywall — NEVER pay, subscribe or start a trial; if the download is blocked, tell the user plainly and offer to switch to Gemini instead.
@@ -40,19 +67,19 @@ Trigger: the user names a city or region and wants a tourism promo film. Run the
 - Edit whichever track arrives to the film's arc (gentle under opening/city, peak under the grand scenery, resolve under the closing title); splice at narration-section boundaries on the beat grid with 1.5–2s equal-power crossfades.
 - Mix documentary-style: duck music ~11 dB under narration via envelope automation (attack ~120ms / release ~550ms), swell in gaps and the final seconds, master −15.5 LUFS, true peak ≤ −1.2 dBFS. Narration + music only, no sound effects (the user removed them: "音效太假").
 
-## 6. Colour grade — unified, applied before text
+## 7. Colour grade — unified, applied before text
 
 - Never ship the sources' raw mixed colours: photos from different cameras/seasons side by side read as cheap (the user rejected Wutai v4 for exactly this: "档次很低"). Apply ONE unified premium grade to the whole picture — clean cinematic family: teal-leaning shadows, warm highlights, lifted saturation and clarity (starting chain: eq=contrast=1.07:saturation=1.12, colorbalance bs=0.05:bm=0.02:rh=0.04:gh=0.01:bh=-0.04, curves='0/0.02 0.5/0.51 1/0.99', vibrance≈0.2).
 - Grade the picture FIRST, burn titles/subtitles AFTER, so text stays pure white. Shots from an off-season source (e.g. winter-brown among summer greens) get one extra gentle nudge toward the film's palette — coherent, never faked into another season. Check skin tones on graded frames before the full build. The grade is a hard delivery gate (the user, twice over: "色调一定要做好"): before delivery, view graded frames of every type — bright sky, dark interior, skin, snow/water — and if any one of them still looks flat, muddy or off-family, retune and rebuild rather than ship.
 
-## 7. Titles and assembly
+## 8. Titles and assembly
 
 - Opening title over the first scenery shot: big elegant city name (calligraphy/serif) + romanised name letterspaced + one subtitle line capturing the city's essence; fade in ~0.3s, full by ~1.3s, out by ~4.5s, positioned to never cover the burned subtitles. Closing title lockup over the final shot, landing with the music's resolve.
 - Subtitle spec for phone viewing (settled over Wutai v1→v4, the user rejected v1 too small, v2 outline too heavy and block too low, v3 shadow too weak on bright frames): at 1920×1080 — Chinese 60px, English 42px (longest line must fit one line), outline THIN and light (2px dark grey ~70% opacity — never a thick opaque black edge), shadow 4px at ~65% opacity to carry legibility on bright/busy frames, MarginV ~100px (block floats clearly above the bottom edge). Measure rendered glyph height on frames, not nominal sizes (an ASS 46px style rendered only ~28px of ink). Audit subtitle frames yourself against the brightest and busiest backgrounds in the film before delivery.
 - Build in SEGMENTS and concat (a single-pass full re-encode of a ~49s film gets killed; segmented builds survive). Keep frame counts exact; when replacing a shot, measure boundaries by frame differencing on the current version, not by nominal seconds.
 - Audio assembly: place lines sample-accurately on a silent canvas. NEVER mux narration with adelay+amix — that once produced a corrupt audio stream (8 packets, garbage timestamps) and a silent delivered film.
 
-## 8. Mandatory self-audit before delivery — no exceptions
+## 9. Mandatory self-audit before delivery — no exceptions
 
 Do not deliver until YOU (the main agent, not a subagent's word) have done all of this on the FINAL file:
 
@@ -62,7 +89,7 @@ Do not deliver until YOU (the main agent, not a subagent's word) have done all o
 - Check title frames (full title visible ~2s, gone ~5s, closing lockup clean) and every splice for black/ghost frames.
 - Report measured numbers with the delivery, and describe honestly any remaining flaw you know about.
 
-## 9. Covers and prompt handouts (when the user asks)
+## 10. Covers and prompt handouts (when the user asks)
 
 - Covers: generate through the user's own API pool (gpt2api/gpt-image-2 on his Uberspace — he will say "用API出图"; never silently use the built-in image tool when he asked for API). Two ratios (16:9 = 1536×864, 4:3 = 1344×1008). Typography must be refined — thin serif, pure white, generous spacing; NO gold-glow heavy brush calligraphy (rejected as ugly). If the user supplies his own cover prompts, use them VERBATIM, unedited.
 - The pool's CHAT models are broken (they echo the input instead of answering, found 2026-12-01) — do not promise "let GPT design it" via the pool; if he wants an AI to design, use Gemini in his Chrome or say the channel is down.
