@@ -28,11 +28,12 @@ Trigger: the user names a city or region and wants a tourism promo film. Run the
 - ZERO processing: no pitch-shift, no reverb, no EQ thickening, no compression chains — the v3 pitch×0.90 + reverb chain produced a trembling "weird voice" and was rejected. Only rate may move (0% to −5%) to fit time slots. (`--rate` with a negative value must be written `--rate=-3%`.)
 - Record line by line; verify each line's duration and volume after recording.
 
-## 5. Music — Gemini first, never pay
+## 5. Music — Suno or Gemini, the user chooses; never Muse's own music tools
 
-- Generate an instrumental score with Gemini's Create music (Lyria) in the user's own Chrome (his Google AI Pro account): prompt for a cinematic travel-documentary score with local ethnic colour, gentle opening → rising middle → peak → resolve, no vocals. Download the MP3 (Download track → Audio only) and have the user send the file into the chat if the browser download can't be read back.
-- Suno is the fallback only: its free download quota is exhausted (0 since 2026-11-27) and downloads hit a paywall — NEVER pay, subscribe or start a trial; stop and tell the user.
-- Edit the track to the film's arc (gentle under opening/city, peak under the grand scenery, resolve under the closing title); splice at narration-section boundaries on the beat grid with 1.5–2s equal-power crossfades.
+- Do NOT compose the score with Muse's built-in music generation. The score must come from Suno or from Gemini (Lyria) — ask the user which one to use for this film and follow their choice; do not silently default. (the user set this rule on 2026-12-02: "能用suno就用suno，能用Gemini就用Gemini，让用户去做选择。")
+- Suno (when chosen): generate the instrumental track on the user's account with a cinematic travel-documentary prompt (local ethnic colour, gentle opening → rising middle → peak → resolve, no vocals). If the download works, use it. Suno's free download quota was exhausted (0 since 2026-11-27) and downloads hit a paywall — NEVER pay, subscribe or start a trial; if the download is blocked, tell the user plainly and offer to switch to Gemini instead.
+- Gemini (when chosen): use Create music (Lyria) in the user's own Chrome (their Google AI Pro account) with the same style of prompt. Have the user download the MP3 (track ⋮ → Download track → Audio only) and send the file into the chat — reading the download back off their PC does not work.
+- Edit whichever track arrives to the film's arc (gentle under opening/city, peak under the grand scenery, resolve under the closing title); splice at narration-section boundaries on the beat grid with 1.5–2s equal-power crossfades.
 - Mix documentary-style: duck music ~11 dB under narration via envelope automation (attack ~120ms / release ~550ms), swell in gaps and the final seconds, master −15.5 LUFS, true peak ≤ −1.2 dBFS. Narration + music only, no sound effects (the user removed them: "音效太假").
 
 ## 6. Colour grade — unified, applied before text
