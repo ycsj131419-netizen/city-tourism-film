@@ -2,6 +2,10 @@
 
 Trigger: the user names a city or region and wants a tourism promo film. Run the whole pipeline below autonomously and deliver a finished film. Defaults unless he says otherwise: ~49 seconds, 1920×1080, English narration with Chinese+English burned subtitles, opening big title + closing title, background music, scenery and people alternating. This skill exists because the Xinjiang film (v1–v13, 2026-11-30/12-01) taught every rule below through a rejection — follow them strictly, do not relearn them.
 
+## 0. FIRST: ask the user — real photos or AI-generated shots?
+
+SOURCE CHOICE (the user, 2026-12-02, after the Nanjing film): before ANY production, present the choice and let the user pick: (a) **AI-generated shots** — generated imagery/video, real motion, cinematic freedom; (b) **real photos animated** — verified real photos with eased moves, factual but the user finds it "feels like pictures that don't change"; (c) **hybrid** — named landmarks anchored to real photos, other scenes generated. NEVER default silently to photos again — the all-photo Nanjing film was rejected for exactly this ("不是让你用AI生成吗？你现在都是图片啊，感觉怎么不改呢"). The landmark truth rules below still bind whatever is chosen: generated shots must stay fact-true to the place, no invented landmark buildings, no garbled signage. Ask at intake, in the same breath as the music choice — one tap each.
+
 ## 1. Research the place before writing anything
 
 - List the place's signature scenery, named landmarks, food, crafts, music/dance, markets and modern life. Verify facts; cultural elements in frame must be real for that place (for Xinjiang it was flower hats, copper ware, naan ovens, dutar, daf, atlas silk).
