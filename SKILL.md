@@ -79,6 +79,8 @@ Tooling note (evaluated 2026-12-02 at the user's request): Concat (the CapCut-st
 
 ## 7. Colour grade — unified, applied before text
 
+LOOK (the user, 2026-12-02, on Nanjing: "色调显得太老了"): the default look is MODERN and FRESH — bright, clean, high-clarity colour like a 2026 flagship-phone/travel-brand film. The vintage-leaning chain below (warm highlights / teal shadows / lifted filmic curve) reads as an old documentary when the sources are hazy photos; use it only when the material is already crisp and modern, and even then keep colours vivid and whites clean. Never let the grade push a film toward faded, yellowed or nostalgic — nostalgia is a choice the user makes, not a default.
+
 - Never ship the sources' raw mixed colours: photos from different cameras/seasons side by side read as cheap (the user rejected Wutai v4 for exactly this: "档次很低"). Apply ONE unified premium grade to the whole picture — clean cinematic family: teal-leaning shadows, warm highlights, lifted saturation and clarity (starting chain: eq=contrast=1.07:saturation=1.12, colorbalance bs=0.05:bm=0.02:rh=0.04:gh=0.01:bh=-0.04, curves='0/0.02 0.5/0.51 1/0.99', vibrance≈0.2).
 - Grade the picture FIRST, burn titles/subtitles AFTER, so text stays pure white. Shots from an off-season source (e.g. winter-brown among summer greens) get one extra gentle nudge toward the film's palette — coherent, never faked into another season. Check skin tones on graded frames before the full build. The grade is a hard delivery gate (the user, twice over: "色调一定要做好"): before delivery, view graded frames of every type — bright sky, dark interior, skin, snow/water — and if any one of them still looks flat, muddy or off-family, retune and rebuild rather than ship.
 
