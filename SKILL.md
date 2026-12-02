@@ -45,6 +45,7 @@ Third tier — rare flourishes, strict conditions:
 
 Structural models: Watchtower's SEAM DISCIPLINE (every section join is some kind of match — apply it to our ~10 section seams, not to every cut); Flow Motion's PATH OVER CUTS (the opening and location changes should feel like travelling toward the next place, not cold opens); MOVE's POSITION MATCH (a pilgrim/traveller walks into frame at the same composition in two places, cut mid-stride — once per film, in the human section).
 Excluded after research: glitch/pixel/rotating-template transitions and long dissolves (>12 frames) — template cheapness that fights the premium grade; sound-effect bridges (whooshes, ambient J/L) — banned with all sound effects, technique 6 is the replacement; bullet-time/multi-angle same-moment cuts — impossible with our materials.
+Tooling note (evaluated 2026-12-02 at the user's request): Concat (the CapCut-style editor with an MCP interface, installed at ~/workspace/concat-eval/) is genuinely agent-drivable headlessly — project editing, keyframed moves and plain exports work — but its GPU-drawn transitions (whip-pan, zoom, even dissolve) cannot render on this VM: the software-Vulkan heap runs out of memory held outside the container. Until the VM gets a GPU or substantially more free RAM, ALL transitions are executed in ffmpeg per the techniques above; do not re-evaluate Concat unless the hardware changes.
 
 ## 4. Generate the shots
 
