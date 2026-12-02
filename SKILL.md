@@ -21,6 +21,8 @@ Trigger: the user names a city or region and wants a tourism promo film. Run the
 
 ## 3. Transitions — the seam craft
 
+POLICY (the user, 2026-12-02): **hard cuts only — no rendered effect transitions.** "转场要不就不加了，就硬切就好了，但是切得顺畅一点就好了." Smoothness comes from HOW the cut is made, not from an effect laid over it: the match techniques below (1–6) are all hard-cut compatible — they work through shot choice, framing, easing and music, and they are the toolkit. Effect transitions (7, 8 and any wipe/flash/spin templates) are OFF unless the user explicitly asks for one in a specific film. Concat stays shelved ("先不用").
+
 Researched from professional destination films (Watchtower of Turkey, Rob Whitworth's Flow Motion, MOVE) and adapted to our materials. Two constraints govern everything here: transitions complete within ~10 frames either side of the cut and NEVER move the breath-pause cut point; and with sound effects banned, the only audio transition tool is the music (technique 6).
 
 First tier — use as the default seam toolkit:
